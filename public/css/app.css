@@ -1,0 +1,133 @@
+/* Bar Stock · estilos base. Cambia las variables para adaptar el diseño. */
+:root {
+    --fondo: #f6f4f1;
+    --superficie: #ffffff;
+    --texto: #1f1d1b;
+    --texto-suave: #6b6560;
+    --borde: #e2ddd7;
+    --primario: #b4531b;
+    --primario-oscuro: #8f4115;
+    --cabecera: #1f1d1b;
+    --ok-fondo: #e7f4ea;
+    --ok-texto: #1e6b34;
+    --error-fondo: #fbe9e7;
+    --error-texto: #a1281b;
+    --alerta-fondo: #fff6e0;
+    --radio: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--texto);
+    background: var(--fondo);
+}
+
+a { color: var(--primario); }
+
+h1 { font-size: 1.6rem; margin: 0 0 1rem; }
+h3 { font-size: 0.95rem; margin: 1rem 0 0.5rem; color: var(--texto-suave); }
+
+/* Cabecera y menú */
+.cabecera {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 0.75rem 2rem;
+    background: var(--cabecera);
+    color: #fff;
+}
+.marca { color: #fff; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+.menu { display: flex; gap: 1.25rem; flex: 1; }
+.menu a { color: #d9d3cc; text-decoration: none; padding: 0.25rem 0; border-bottom: 2px solid transparent; }
+.menu a:hover, .menu a.activo { color: #fff; border-bottom-color: var(--primario); }
+.sesion { display: flex; align-items: center; gap: 0.75rem; margin: 0; }
+
+.contenido { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+
+.barra-titulo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.barra-titulo h1 { margin: 0; }
+
+/* Botones */
+.boton {
+    display: inline-block;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--primario);
+    border-radius: var(--radio);
+    background: var(--primario);
+    color: #fff;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+.boton:hover { background: var(--primario-oscuro); }
+.boton-secundario { background: var(--superficie); color: var(--texto); border-color: var(--borde); }
+.boton-secundario:hover { background: var(--fondo); }
+.boton-peligro { background: var(--superficie); color: var(--error-texto); border-color: var(--error-texto); }
+.boton-peligro:hover { background: var(--error-fondo); }
+
+/* Mensajes flash */
+.aviso { padding: 0.75rem 1rem; border-radius: var(--radio); margin-bottom: 1.25rem; }
+.aviso-ok { background: var(--ok-fondo); color: var(--ok-texto); }
+.aviso-error { background: var(--error-fondo); color: var(--error-texto); }
+
+/* Tablas */
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+}
+.tabla th, .tabla td { padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--borde); text-align: left; vertical-align: top; }
+.tabla th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--texto-suave); }
+.tabla .num { text-align: right; white-space: nowrap; }
+.tabla .vacio { text-align: center; color: var(--texto-suave); padding: 2rem; }
+.acciones { display: flex; gap: 0.5rem; justify-content: flex-end; }
+.acciones form { margin: 0; }
+.fila-alerta { background: var(--alerta-fondo); }
+.etiqueta {
+    margin-left: 0.4rem;
+    padding: 0.05rem 0.45rem;
+    border-radius: 999px;
+    background: var(--primario);
+    color: #fff;
+    font-size: 0.72rem;
+}
+.receta { margin: 0; padding-left: 1rem; }
+
+/* Filtros y paginación */
+.filtros { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 1rem; }
+.filtros input, .filtros select { width: auto; }
+.paginacion { display: flex; justify-content: center; gap: 1.5rem; margin-top: 1.25rem; }
+.paginacion .deshabilitado { color: var(--texto-suave); }
+
+/* Formularios */
+.tarjeta { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 1.5rem; }
+.tarjeta-login { max-width: 380px; margin: 4rem auto; }
+.formulario { max-width: 760px; }
+.campo { margin-bottom: 1rem; flex: 1; }
+.campo label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="search"], select {
+    width: 100%;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    font: inherit;
+    background: #fff;
+}
+input:focus, select:focus { outline: 2px solid var(--primario); outline-offset: -1px; }
+.fila-campos { display: flex; gap: 1rem; }
+.casilla { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 1rem; }
+.botones { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+.error { color: var(--error-texto); font-size: 0.85rem; margin: 0.25rem 0 0; }
+.ayuda { color: var(--texto-suave); font-weight: 400; font-size: 0.85rem; }
+
+.ingredientes { border: 1px solid var(--borde); border-radius: var(--radio); padding: 0.5rem 1rem 1rem; margin: 0 0 1rem; }
+.ingredientes legend { font-weight: 600; padding: 0 0.4rem; }
+.rejilla-ingredientes { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.5rem 1rem; }
+.ingrediente label { display: block; font-size: 0.85rem; margin-bottom: 0.15rem; }
