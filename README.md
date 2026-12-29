@@ -52,7 +52,10 @@ La aplicación queda en http://127.0.0.1:8000.
 
 Usuario de prueba: `encargado@bar.test` / `barcopas`
 
-También se puede levantar la base de datos desde cero con el script `database/sql/bar_stock.sql`, que crea las tablas e inserta los mismos datos de prueba.
+También se puede levantar la base de datos desde cero con los scripts de `database/sql`, ejecutados en este orden:
+
+1. `01_creacion_tablas.sql`: crea la base de datos `bar_stock` y sus tablas.
+2. `02_datos_prueba.sql`: inserta los mismos datos de prueba que los seeders.
 
 ## Estructura
 
@@ -64,6 +67,6 @@ También se puede levantar la base de datos desde cero con el script `database/s
 | `resources/views` | Vistas Blade |
 | `database/migrations` | Creación de las tablas |
 | `database/seeders` | Datos de prueba |
-| `database/sql` | Script SQL de creación y datos |
+| `database/sql` | Scripts SQL de creación de tablas y de datos de prueba |
 | `lang/es` | Mensajes de validación en español |
 | `public/css` | Hoja de estilos |
